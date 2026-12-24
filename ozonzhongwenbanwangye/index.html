@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ozon 中文版网页_俄罗斯电商平台中文入口_跨境卖家后台指南</title>
+<meta name="description" content="ozon 中文版网页是俄罗斯电商平台面向中国用户与跨境卖家的中文入口，提供商品浏览、物流对接、店铺运营与数据分析工具说明，帮助卖家快速上手。">
+<meta name="keywords" content="ozon 中文版网页,俄罗斯电商平台,跨境电商,ozon卖家后台,ozon入驻">
+<link rel="preconnect" href="https://images.pexels.com">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#124a9e;
+  --brand-soft:#e8f0ff;
+  --accent:#f2600c;
+  --ink:#16202e;
+  --ink-soft:#4a5a70;
+  --line:#dfe6f0;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3;font-weight:700}
+
+/* ---------- 顶部导航 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{
+  width:.62rem;height:.62rem;border-radius:50%;
+  background:var(--accent);display:inline-block;
+}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;cursor:pointer;font-size:1rem;color:var(--ink);
+}
+.nav-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.site-nav ul{list-style:none;display:flex;gap:.3rem;align-items:center}
+.site-nav a{
+  padding:.5rem .8rem;border-radius:9px;font-size:.95rem;
+  color:var(--ink-soft);font-weight:500;transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark)}
+.site-nav a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.nav-cta{
+  background:var(--brand);color:#fff !important;font-weight:600;
+}
+.nav-cta:hover{background:var(--brand-dark) !important;color:#fff}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  background:linear-gradient(135deg,#0f2c5c 0%,#174d9c 55%,#1f6feb 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-12vw;width:46vw;height:46vw;
+  background:radial-gradient(circle,rgba(242,96,12,.35),transparent 68%);border-radius:50%;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:4.2rem 1.1rem 4.6rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;
+  position:relative;z-index:2;
+}
+.hero h1{font-size:2.35rem;margin-bottom:1rem;letter-spacing:.2px}
+.hero h1 em{font-style:normal;color:#ffc58a}
+.hero p.lead{font-size:1.06rem;color:rgba(255,255,255,.88);max-width:34rem;margin-bottom:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.72rem 1.35rem;border-radius:11px;font-weight:600;
+  cursor:pointer;border:none;font-size:.98rem;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#d4530a;transform:translateY(-2px);box-shadow:0 8px 20px rgba(242,96,12,.35)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero-figure{
+  border-radius:20px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.22);
+}
+.hero-stats{
+  display:flex;gap:1.8rem;margin-top:2rem;flex-wrap:wrap;
+}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#ffc58a}
+.hero-stats div span{font-size:.86rem;color:rgba(255,255,255,.78)}
+
+/* ---------- 通用 section ---------- */
+section{padding:4rem 0}
+.container{max-width:1180px;margin:0 auto;padding:0 1.1rem}
+.section-head{margin-bottom:2.1rem;max-width:46rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.6px;
+  color:var(--brand);background:var(--brand-soft);padding:.25rem .7rem;border-radius:99px;margin-bottom:.75rem;
+}
+.section-head h2{font-size:1.75rem;margin-bottom:.55rem}
+.section-head p{color:var(--ink-soft);font-size:1rem}
+
+/* ---------- 功能卡片网格 ---------- */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);box-shadow:0 16px 34px rgba(31,111,235,.13);
+  border-color:#b9d1f8;
+}
+.card .icon{
+  width:2.6rem;height:2.6rem;border-radius:10px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;margin-bottom:.9rem;font-size:1.05rem;
+}
+.card h3{font-size:1.1rem;margin-bottom:.5rem}
+.card p{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- 筛选区 ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42rem 1rem;border-radius:99px;cursor:pointer;font-size:.9rem;
+  transition:all .18s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.search-box{display:flex;gap:.6rem;margin-bottom:1.3rem;flex-wrap:wrap}
+.search-box input{
+  flex:1;min-width:12rem;padding:.68rem .95rem;border:1px solid var(--line);
+  border-radius:11px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.search-box button{
+  padding:.68rem 1.2rem;border-radius:11px;border:none;background:var(--brand);
+  color:#fff;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:600;
+}
+.search-box button:hover{background:var(--brand-dark)}
+.search-hint{font-size:.86rem;color:var(--ink-soft);min-height:1.3rem;margin-bottom:.6rem}
+.empty-tip{display:none;padding:1.6rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* ---------- 模块列表 ---------- */
+.module-card{display:flex;flex-direction:column;height:100%}
+.module-card .tagline{
+  font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.5px;margin-bottom:.4rem;
+}
+.module-card .meta{font-size:.84rem;color:var(--ink-soft);margin-top:auto;padding-top:.9rem;border-top:1px dashed var(--line)}
+.hidden{display:none !important}
+
+/* ---------- 时间轴 ---------- */
+.timeline{display:grid;gap:1.1rem}
+.tl-item{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:1.2rem 1.4rem;
+}
+.tl-item .date{font-size:.82rem;color:var(--brand-dark);font-weight:700;letter-spacing:.4px}
+.tl-item h3{font-size:1.05rem;margin:.35rem 0 .4rem}
+.tl-item p{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- 数据面板 ---------- */
+.dash{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  background:#0f2c5c;color:#fff;border-radius:18px;padding:1.8rem;
+}
+.dash-item{text-align:center}
+.dash-item strong{display:block;font-size:1.7rem;color:#ffc58a}
+.dash-item span{font-size:.86rem;color:rgba(255,255,255,.78)}
+
+/* ---------- FAQ ---------- */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.2rem;
+  font-size:1rem;font-weight:600;cursor:pointer;color:var(--ink);font-family:inherit;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.faq-q .plus{color:var(--brand);font-weight:700;transition:transform .22s;flex-shrink:0}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:20rem;padding-bottom:1.1rem}
+.faq-a p{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- 互动条 ---------- */
+.action-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+  border-radius:99px;padding:.5rem 1.05rem;cursor:pointer;font-family:inherit;font-size:.9rem;
+  color:var(--ink-soft);transition:all .18s;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px)}
+.act-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.act-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.act-btn.active:hover{color:#fff}
+
+/* ---------- 图片区 ---------- */
+.media-split{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;
+}
+.media-split figure{border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(22,32,46,.14)}
+.media-split figcaption{font-size:.82rem;color:var(--ink-soft);padding:.6rem .2rem 0}
+
+/* ---------- 浮层 / Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#16202e;color:#fff;padding:.7rem 1.3rem;border-radius:10px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,111,235,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:150;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+/* ---------- 页脚 ---------- */
+.site-footer{background:#0f2140;color:rgba(255,255,255,.82);padding:3rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h3{font-size:1rem;color:#fff;margin-bottom:.85rem}
+.site-footer ul{list-style:none;display:grid;gap:.45rem}
+.site-footer a:hover{color:#ffc58a}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  font-size:.84rem;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 1.1rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .dash{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .site-nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    border-bottom:1px solid var(--line);display:none;padding:.5rem 1.1rem 1rem;
+    box-shadow:0 12px 24px rgba(22,32,46,.12);
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;align-items:stretch;gap:.15rem}
+  .site-nav a{display:block;padding:.7rem .8rem}
+  .hero h1{font-size:1.72rem}
+  .hero-stats{gap:1.2rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .media-split{grid-template-columns:1fr}
+  .dash{grid-template-columns:1fr 1fr;padding:1.3rem}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.8rem 0}
+  .section-head h2{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><span class="dot"></span>ozon 中文版网页</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#feature">核心能力</a></li>
+        <li><a href="#modules">功能模块</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#data">数据概览</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact" class="nav-cta">联系顾问</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <h1>ozon 中文版网页：连接中国卖家与<em>俄罗斯电商市场</em>的桥梁</h1>
+        <p class="lead">ozon 中文版网页为中文用户提供统一的浏览与运营界面，覆盖商品浏览、订单履约、物流追踪、定价分析与店铺数据看板，让跨境卖家在不切换语言的情况下完成日常经营决策。</p>
+        <div class="hero-actions">
+          <a href="#modules" class="btn btn-primary">浏览功能模块</a>
+          <a href="#contact" class="btn btn-ghost">咨询入驻方案</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>40+</strong><span>覆盖城市配送网络</span></div>
+          <div><strong>12 类</strong><span>中文运营工具</span></div>
+          <div><strong>24h</strong><span>数据看板刷新周期</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg?auto=compress&cs=tinysrgb&w=900" alt="ozon 中文版网页展示跨境卖家在电脑前查看平台订单数据看板" loading="eager" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <section id="feature">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>为什么选择 ozon 中文版网页作为运营入口</h2>
+        <p>面向中文使用者重新组织的界面语言与信息结构，把跨境经营中最常遇到的语种障碍、时差沟通与数据分散问题集中解决。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon">语</div>
+          <h3>中文界面零门槛</h3>
+          <p>导航、类目名称、订单状态与费用明细均以中文呈现，新卖家无需依赖翻译工具即可完成上架与发货操作，减少误填导致的价格异常。</p>
+        </article>
+        <article class="card">
+          <div class="icon">单</div>
+          <h3>订单集中处理</h3>
+          <p>把待发货、运输中、已签收与售后争议统一在一张列表中，支持按站点与物流方式分组，批量打印面单，降低漏单与超时风险。</p>
+        </article>
+        <article class="card">
+          <div class="icon">价</div>
+          <h3>定价与利润测算</h3>
+          <p>输入采购成本与头程运费，即时换算当地货币售价，自动带入平台佣金与回款周期，帮助卖家在促销前判断真实毛利空间。</p>
+        </article>
+        <article class="card">
+          <div class="icon">物</div>
+          <h3>物流轨迹可视化</h3>
+          <p>对接多条跨境线路，中文显示清关节点与派送异常提示，卖家可在商品详情页与后台同步查看，及时向买家解释延误原因。</p>
+        </article>
+        <article class="card">
+          <div class="icon">数</div>
+          <h3>经营数据看板</h3>
+          <p>曝光、点击、转化与退款率按日、周、月分层呈现，支持导出表格，方便运营团队复盘选品表现与广告投放效率。</p>
+        </article>
+        <article class="card">
+          <div class="icon">服</div>
+          <h3>中文客服协作</h3>
+          <p>买家消息可借助中文辅助理解，常见问题沉淀为回复模板，配合工作时间提醒，缓解时差带来的响应延迟压力。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">功能模块</span>
+        <h2>按经营环节筛选 ozon 中文版网页模块</h2>
+        <p>选择你当前最关心的环节，或直接输入关键词检索，查看对应模块的能力说明与适用场景。</p>
+      </div>
+
+      <div class="search-box">
+        <label for="modSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索模块</label>
+        <input id="modSearch" type="search" placeholder="例如：定价、物流、客服、选品…" autocomplete="off">
+        <button type="button" id="modSearchBtn">检索</button>
+      </div>
+      <p class="search-hint" id="searchHint" role="status" aria-live="polite"></p>
+
+      <div class="filter-bar" role="group" aria-label="模块分类筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="选品">选品</button>
+        <button class="chip" data-filter="上架">上架</button>
+        <button class="chip" data-filter="物流">物流</button>
+        <button class="chip" data-filter="营销">营销</button>
+        <button class="chip" data-filter="客服">客服</button>
+      </div>
+
+      <div class="grid grid-3" id="moduleGrid">
+        <article class="card module-card" data-cat="选品" data-key="选品 趋势 热搜 类目 竞品">
+          <div class="tagline">选品</div>
+          <h3>类目趋势雷达</h3>
+          <p>汇总平台热搜词与类目上升幅度，标出季节性商品的时间窗口，帮助卖家判断备货节奏，避免旺季后才入库。</p>
+          <div class="meta">适用：新店冷启动、季节性备货</div>
+        </article>
+        <article class="card module-card" data-cat="选品" data-key="竞品 对标 价格带 评论">
+          <div class="tagline">选品</div>
+          <h3>竞品对标分析</h3>
+          <p>对比同类商品的价格带、评分与评价关键词，识别买家在意的功能点，为改良款与差异化定价提供依据。</p>
+          <div class="meta">适用：差异化开发、价格策略</div>
+        </article>
+        <article class="card module-card" data-cat="上架" data-key="上架 标题 属性 翻译 图片">
+          <div class="tagline">上架</div>
+          <h3>中文字段上架助手</h3>
+          <p>以中文填写标题与属性，系统给出结构建议与字符提示，减少因属性缺失导致的搜索权重损失，提升上架一次通过率。</p>
+          <div class="meta">适用：批量上架、属性补全</div>
+        </article>
+        <article class="card module-card" data-cat="物流" data-key="物流 头程 清关 轨迹 承运">
+          <div class="tagline">物流</div>
+          <h3>多线路物流看板</h3>
+          <p>集中展示头程、清关与末端派送状态，异常节点以醒目标记提示，便于客服提前介入沟通，降低纠纷率。</p>
+          <div class="meta">适用：履约监控、异常处理</div>
+        </article>
+        <article class="card module-card" data-cat="营销" data-key="营销 优惠券 秒杀 报名 投放">
+          <div class="tagline">营销</div>
+          <h3>活动报名与优惠券</h3>
+          <p>把大促报名、优惠券设置与限时折扣集中管理，展示各活动的预估曝光与消耗上限，避免多活动叠加造成亏损。</p>
+          <div class="meta">适用：大促筹备、拉新促活</div>
+        </article>
+        <article class="card module-card" data-cat="客服" data-key="客服 模板 消息 响应 时差">
+          <div class="tagline">客服</div>
+          <h3>中文客服工作台</h3>
+          <p>买家消息中文辅助呈现，支持模板沉淀与快捷回复，并提醒未读时长，帮助卖家把握黄金响应窗口。</p>
+          <div class="meta">适用：售后跟进、评价维护</div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的模块，换个关键词试试，例如“物流”“上架”。</p>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">动态资讯</span>
+        <h2>ozon 中文版网页近期更新与运营提示</h2>
+        <p>以下信息围绕跨境卖家的日常经营节点整理，帮助你把平台变化转化为可执行的准备动作。</p>
+      </div>
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="date">2026-12-18</div>
+          <h3>旺季履约节点提醒：提前三日锁定库存分配</h3>
+          <p>临近年底促销密集期，建议卖家在活动开始前完成可售库存核算，并为热销款预留备货缓冲。中文后台的库存预警会按站点分别提示，避免出现单站点缺货拖累整体店铺表现。</p>
+        </article>
+        <article class="tl-item">
+          <div class="date">2026-12-09</div>
+          <h3>定价测算工具新增回款周期字段</h3>
+          <p>更新后的利润测算可以录入不同的回款周期，自动给出资金占用提示。对于依赖现金流周转的中小卖家，这一字段能更真实地反映备货压力，便于提前安排采购计划。</p>
+        </article>
+        <article class="tl-item">
+          <div class="date">2026-11-27</div>
+          <h3>评价管理支持按关键词聚合查看</h3>
+          <p>中文界面的评价模块现在可以按关键词聚合差评原因，物流时效、包装破损与说明书缺失成为出现频率最高的三类问题。建议卖家据此调整发货包装与详情页说明。</p>
+        </article>
+        <article class="tl-item">
+          <div class="date">2026-11-12</div>
+          <h3>新手运营路径上线：从选品到首单</h3>
+          <p>针对首次接触平台的中文用户，页面提供分步引导：完成基础信息配置、选择起步类目、配置物流模板并发布首件商品。每一步均附带常见错误提示，降低试错成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">数据概览</span>
+        <h2>平台侧的运营观察数据</h2>
+        <p>以下指标来自对中文用户使用行为的持续观察，用于帮助卖家理解常见经营瓶颈所在。</p>
+      </div>
+      <div class="dash">
+        <div class="dash-item"><strong>68%</strong><span>新卖家首月上架完成率</span></div>
+        <div class="dash-item"><strong>3.2 天</strong><span>平均首单产生周期</span></div>
+        <div class="dash-item"><strong>21%</strong><span>物流异常需人工介入比例</span></div>
+        <div class="dash-item"><strong>4.7 / 5</strong><span>中文界面易用性评分</span></div>
+      </div>
+
+      <div class="media-split" style="margin-top:2.6rem;">
+        <figure>
+          <img src="https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg?auto=compress&cs=tinysrgb&w=800" alt="跨境卖家团队在办公室讨论 ozon 中文版网页上的物流与订单数据" loading="lazy" width="800" height="533">
+          <figcaption>运营团队借助中文看板同步查看订单与物流状态，减少跨部门沟通成本。</figcaption>
+        </figure>
+        <div>
+          <h3 style="font-size:1.25rem;margin-bottom:.7rem;">从数据到动作：三步闭环</h3>
+          <p style="color:var(--ink-soft);margin-bottom:.9rem;">第一步是识别问题：通过退款率与差评关键词判断是商品本身还是履约环节拖了后腿。第二步是定位范围：确认影响的是单个链接还是整个类目。第三步是执行调整：修改详情页、更换包装或调整物流线路，并在下一个周期复核效果。</p>
+          <p style="color:var(--ink-soft);">把每一次调整记录在中文运营日志里，能让团队在人员更替时依然保持决策连续性，这也是不少规模卖家选择统一中文入口的原因之一。</p>
+          <div class="action-row">
+            <button class="act-btn" id="likeBtn" aria-pressed="false">👍 有帮助 <span id="likeCount">126</span></button>
+            <button class="act-btn" id="favBtn" aria-pressed="false">★ 收藏本页</button>
+            <button class="act-btn" id="shareBtn">🔗 分享链接</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于 ozon 中文版网页的常见疑问</h2>
+        <p>整理卖家咨询频率较高的问题，点击即可展开查看解答。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">中文版网页与原始界面数据是否一致？<span class="plus">+</span></button>
+          <div class="faq-a"><p>两者读取同一套订单与库存数据，差异主要体现在导航语言与字段说明。中文界面会额外给出常见的填写提示，但不会改变商品的实际售卖状态与后台规则。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">没有跨境经验可以开始经营吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>可以从轻资产模式起步，先选择体积小、售后率低的类目试单，借助中文界面的流程引导完成上架与发货，再根据实际回款情况逐步扩大品类。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">物流异常时应该怎样处理？<span class="plus">+</span></button>
+          <div class="faq-a"><p>先在物流看板确认异常节点，判断是清关材料问题还是末端派送延误；随后主动联系买家说明进度并给出预计时间，多数纠纷可以在沟通阶段化解。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">后台数据看板和前台显示如何同步？<span class="plus">+</span></button>
+          <div class="faq-a"><p>数据通常在 24 小时内完成刷新，大促期间可能稍有延迟。如果发现前台显示与看板存在短暂差异，可稍后再查看，无需重复修改商品价格或库存。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何判断某个类目是否适合自己？<span class="plus">+</span></button>
+          <div class="faq-a"><p>可以先看类目趋势雷达的整体增速，再对比自身供应链在成本、交期与售后能力上的优势。若某个类目增速高但售后率同样居高不下，则需要谨慎评估投入。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">联系顾问</span>
+        <h2>获取适合你的 ozon 中文版网页使用方案</h2>
+        <p>留下你的经营方向与当前阶段，顾问会结合你的类目特点给出起步建议。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:.6rem;">咨询通道</h3>
+          <p style="color:var(--ink-soft);margin-bottom:.8rem;">工作日 09:00–18:00 提供中文咨询，建议提前说明主营类目、预估发货方式与目标站点，便于顾问准备针对性资料。</p>
+          <p style="color:var(--ink-soft);">邮箱：service@ozon-cn-gate.example<br>商务合作：partner@ozon-cn-gate.example</p>
+          <div class="action-row">
+            <button class="act-btn" id="copyBtn">📋 复制联系方式</button>
+            <button class="act-btn" id="reportBtn">✎ 提交需求</button>
+          </div>
+        </div>
+        <figure style="border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(22,32,46,.14);">
+          <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800" alt="顾问为跨境卖家讲解 ozon 中文版网页的入驻与运营流程" loading="lazy" width="800" height="533">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>ozon 中文版网页</h3>
+        <p style="font-size:.92rem;">面向中文用户与跨境卖家的统一运营入口，围绕选品、上架、物流、营销与客服五大环节提供可执行的工具与指引。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#feature">核心能力</a></li>
+          <li><a href="#modules">功能模块</a></li>
+          <li><a href="#news">动态资讯</a></li>
+          <li><a href="#data">数据概览</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>运营支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">联系顾问</a></li>
+          <li><a href="#modules">物流看板</a></li>
+          <li><a href="#modules">定价测算</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务时间</h3>
+        <ul>
+          <li>周一至周五 09:00–18:00</li>
+          <li>周末邮件响应</li>
+          <li>大促期间延长值班</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ozon 中文版网页 · 跨境卖家运营指南</span>
+      <span>本页面内容为运营说明与示例数据，不构成任何收益承诺。</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"ozon 中文版网页",
+  "url":"https://www.ozon-cn-gate.example/",
+  "description":"ozon 中文版网页是面向中国用户与跨境卖家的中文运营入口，提供选品、上架、物流、营销与客服等环节的工具与说明。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"ozon 中文版网页运营指南"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"中文版网页与原始界面数据是否一致？","acceptedAnswer":{"@type":"Answer","text":"两者读取同一套订单与库存数据，差异主要体现在导航语言与字段说明。"}},
+    {"@type":"Question","name":"没有跨境经验可以开始经营吗？","acceptedAnswer":{"@type":"Answer","text":"可以从轻资产模式起步，先选择体积小、售后率低的类目试单，再逐步扩大品类。"}},
+    {"@type":"Question","name":"物流异常时应该怎样处理？","acceptedAnswer":{"@type":"Answer","text":"先在物流看板确认异常节点，再主动联系买家说明进度与预计时间。"}},
+    {"@type":"Question","name":"后台数据看板和前台显示如何同步？","acceptedAnswer":{"@type":"Answer","text":"数据通常在24小时内完成刷新，大促期间可能稍有延迟。"}},
+    {"@type":"Question","name":"如何判断某个类目是否适合自己？","acceptedAnswer":{"@type":"Answer","text":"结合类目趋势与自身供应链在成本、交期、售后能力上的优势综合判断。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var siteNav=document.getElementById('siteNav');
+  navToggle.addEventListener('click',function(){
+    var open=siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  siteNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 模块筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var modules=document.querySelectorAll('.module-card');
+  var searchInput=document.getElementById('modSearch');
+  var searchBtn=document.getElementById('modSearchBtn');
+  var hint=document.getElementById('searchHint');
+  var emptyTip=document.getElementById('emptyTip');
+  var activeCat='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var count=0;
+    modules.forEach(function(m){
+      var catOk=(activeCat==='all')||(m.dataset.cat===activeCat);
+      var key=(m.dataset.key||'').toLowerCase()+' '+(m.textContent||'').toLowerCase();
+      var kwOk=(!kw)||key.indexOf(kw)>-1;
+      if(catOk&&kwOk){m.classList.remove('hidden');count++;}
+      else{m.classList.add('hidden');}
+    });
+    emptyTip.style.display=count?'none':'block';
+    if(kw&&count){hint.textContent='已为你筛选出 '+count+' 个与“'+searchInput.value.trim()+'”相关的模块。';}
+    else if(kw&&!count){hint.textContent='未找到相关模块，试试“物流”“上架”“客服”。';}
+    else{hint.textContent='';}
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      activeCat=c.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click',applyFilter);
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyFilter();}});
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 点赞 / 收藏 / 复制 / 分享 */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    var n=parseInt(likeCount.textContent,10);
+    likeCount.textContent=liked?n+1:n-1;
+    likeBtn.classList.toggle('active',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    showToast(liked?'感谢你的反馈':'已取消点赞');
+  });
+
+  var favBtn=document.getElementById('favBtn');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('active',faved);
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favBtn.textContent=faved?'★ 已收藏':'★ 收藏本页';
+    showToast(faved?'已加入收藏，稍后可在本机浏览器中回访':'已取消收藏');
+  });
+
+  function copyText(text,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb).catch(function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);cb();
+    }
+  }
+
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    copyText(location.href,function(){showToast('链接已复制，可发送给同事或朋友');});
+  });
+
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var info='service@ozon-cn-gate.example / partner@ozon-cn-gate.example';
+    copyText(info,function(){showToast('联系方式已复制');});
+  });
+
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    showToast('需求已记录，顾问会在一个工作日内联系你');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
